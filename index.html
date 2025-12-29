@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracias Team Vampiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0f 50%, #0d0015 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatEmoji 10s infinite;
+        }
+
+        @keyframes floatEmoji {
+            0% { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* Contenedor */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Corazón con cuernos y alas */
+        .heart-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin: 60px 0;
+        }
+
+        .heart-wrapper:hover:not(.opened) {
+            transform: scale(1.05);
+        }
+
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        /* Corazón central */
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 40px rgba(255, 0, 51, 0.9));
+            z-index: 5;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            25% { transform: translate(-50%, -50%) scale(1.1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+            75% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 70px;
+            height: 112px;
+            border-radius: 70px 70px 0 0;
+            background: linear-gradient(135deg, #ff0033 0%, #cc0066 50%, #ff0033 100%);
+        }
+
+        .heart::before {
+            left: 70px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Cuernos */
+        .horn {
+            position: absolute;
+            width: 30px;
+            height: 80px;
+            background: linear-gradient(180deg, #1a0a0f 0%, #4d0026 50%, #8b0040 100%);
+            border-radius: 50% 50% 0 0;
+            z-index: 4;
+            filter: drop-shadow(0 0 15px rgba(139, 0, 64, 0.8));
+        }
+
+        .horn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(180deg, transparent, rgba(255, 0, 51, 0.3));
+            bottom: 0;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .horn-left {
+            top: -20px;
+            left: 25px;
+            transform: rotate(-25deg);
+        }
+
+        .horn-right {
+            top: -20px;
+            right: 25px;
+            transform: rotate(25deg);
+        }
+
+        /* Alas */
+        .wing {
+            position: absolute;
+            top: 50%;
+            width: 180px;
+            height: 220px;
+            transform: translateY(-50%);
+            transition: all 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 0 25px rgba(153, 0, 153, 0.7));
+            z-index: 3;
+        }
+
+        .wing-left {
+            left: -40px;
+            transform: translateY(-50%) translateX(0) rotateY(0deg);
+        }
+
+        .wing-right {
+            right: -40px;
+            transform: translateY(-50%) translateX(0) rotateY(0deg) scaleX(-1);
+        }
+
+        .heart-wrapper.opened .wing-left {
+            transform: translateY(-50%) translateX(-200px) rotateY(-35deg);
+        }
+
+        .heart-wrapper.opened .wing-right {
+            transform: translateY(-50%) translateX(200px) rotateY(-35deg) scaleX(-1);
+        }
+
+        /* Click instruction */
+        .click-text {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.3rem;
+            color: #ff3366;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: pulse-text 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.8);
+            font-weight: bold;
+        }
+
+        .heart-wrapper.opened .click-text {
+            display: none;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Mensaje desplegado */
+        .message {
+            max-width: 700px;
+            margin: 40px auto;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease-out 0.8s;
+            pointer-events: none;
+        }
+
+        .heart-wrapper.opened ~ .message {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .message-title {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff0033, #ff3366, #cc0066, #ff0033);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 3s ease infinite;
+            margin-bottom: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .message-box {
+            background: linear-gradient(145deg, rgba(26, 10, 15, 0.95), rgba(40, 0, 20, 0.9));
+            border: 3px solid #ff0033;
+            border-radius: 25px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 0, 51, 0.3);
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 51, 0.1), transparent);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            to { transform: rotate(360deg); }
+        }
+
+        .message-text {
+            font-size: 1.4rem;
+            line-height: 2;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .signature {
+            font-size: 1.6rem;
+            color: #ff3366;
+            font-weight: bold;
+            text-align: right;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* Figuritas vampíricas flotantes */
+        .vampire-figures {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s ease-out 1.2s;
+        }
+
+        .heart-wrapper.opened ~ .message .vampire-figures {
+            opacity: 1;
+        }
+
+        .figure {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float-figure 4s ease-in-out infinite;
+        }
+
+        .figure:nth-child(1) { top: -40px; left: -40px; animation-delay: 0s; }
+        .figure:nth-child(2) { top: -40px; right: -40px; animation-delay: 0.5s; }
+        .figure:nth-child(3) { bottom: -40px; left: -40px; animation-delay: 1s; }
+        .figure:nth-child(4) { bottom: -40px; right: -40px; animation-delay: 1.5s; }
+        .figure:nth-child(5) { top: 50%; left: -50px; transform: translateY(-50%); animation-delay: 0.3s; }
+        .figure:nth-child(6) { top: 50%; right: -50px; transform: translateY(-50%); animation-delay: 0.8s; }
+
+        @keyframes float-figure {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Botón reset */
+        .reset-btn {
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff0033, #990099);
+            border: 2px solid #ff3366;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            display: inline-block;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease-out 2s;
+        }
+
+        .heart-wrapper.opened ~ .message .reset-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 0, 51, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .heart-container {
+                width: 160px;
+                height: 160px;
+            }
+
+            .heart {
+                width: 100px;
+                height: 100px;
+            }
+
+            .heart::before,
+            .heart::after {
+                width: 50px;
+                height: 80px;
+            }
+
+            .heart::before {
+                left: 50px;
+            }
+
+            .horn {
+                width: 20px;
+                height: 60px;
+            }
+
+            .wing {
+                width: 130px;
+                height: 160px;
+            }
+
+            .heart-wrapper.opened .wing-left {
+                transform: translateY(-50%) translateX(-120px) rotateY(-30deg);
+            }
+
+            .heart-wrapper.opened .wing-right {
+                transform: translateY(-50%) translateX(120px) rotateY(-30deg) scaleX(-1);
+            }
+
+            .message-title {
+                font-size: 2rem;
+            }
+
+            .message-text {
+                font-size: 1.1rem;
+                line-height: 1.8;
+            }
+
+            .message-box {
+                padding: 30px 20px;
+            }
+
+            .figure {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="heart-wrapper" id="heartWrapper">
+            <div class="click-text">HAZ CLICK AQUÍ</div>
+            
+            <div class="heart-container">
+                <!-- Cuernos -->
+                <div class="horn horn-left"></div>
+                <div class="horn horn-right"></div>
+
+                <!-- Alas -->
+                <div class="wing wing-left">
+                    <svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#0d0015;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#4d0026;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0d0015;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M 160 110 Q 140 70, 115 85 Q 100 60, 80 75 Q 65 50, 45 65 Q 30 35, 15 70 Q 5 90, 10 120 Q 15 145, 25 155 Q 35 175, 50 165 Q 65 185, 80 175 Q 95 195, 115 185 Q 130 205, 145 195 Q 160 180, 165 160 Q 175 135, 160 110 Z" 
+                              fill="url(#wingGrad)" 
+                              stroke="#ff0033" 
+                              stroke-width="2.5"
+                              opacity="0.95"/>
+                        <path d="M 45 90 Q 38 82, 32 90" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                        <path d="M 80 100 Q 73 92, 67 100" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                        <path d="M 115 115 Q 108 107, 102 115" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                        <path d="M 145 130 Q 138 122, 132 130" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <div class="wing wing-right">
+                    <svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 160 110 Q 140 70, 115 85 Q 100 60, 80 75 Q 65 50, 45 65 Q 30 35, 15 70 Q 5 90, 10 120 Q 15 145, 25 155 Q 35 175, 50 165 Q 65 185, 80 175 Q 95 195, 115 185 Q 130 205, 145 195 Q 160 180, 165 160 Q 175 135, 160 110 Z" 
+                              fill="url(#wingGrad)" 
+                              stroke="#ff0033" 
+                              stroke-width="2.5"
+                              opacity="0.95"/>
+                        <path d="M 45 90 Q 38 82, 32 90" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                        <path d="M 80 100 Q 73 92, 67 100" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                        <path d="M 115 115 Q 108 107, 102 115" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                        <path d="M 145 130 Q 138 122, 132 130" fill="none" stroke="#cc0066" stroke-width="2" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <!-- Corazón -->
+                <div class="heart"></div>
+            </div>
+        </div>
+
+        <div class="message">
+            <h1 class="message-title">GRACIAS, TEAM VAMPIRO</h1>
+            
+            <div class="message-box">
+                <div class="vampire-figures">
+                    <span class="figure">🦇</span>
+                    <span class="figure">🦇</span>
+                    <span class="figure">🦇</span>
+                    <span class="figure">🦇</span>
+                    <span class="figure">🌙</span>
+                    <span class="figure">⚡</span>
+                </div>
+
+                <p class="message-text">
+                    En las sombras de la noche, su luz brilla con intensidad. Cada uno de ustedes es una pieza invaluable de esta familia eterna. Su dedicación, pasión y lealtad han convertido nuestros sueños en realidad.
+                    <br><br>
+                    Juntos hemos conquistado lo imposible, y juntos seguiremos escribiendo nuestra leyenda. Gracias por ser parte de este reino oscuro y por llenar cada momento con magia vampírica.
+                    <br><br>
+                    Este corazón late por ustedes. 💜🦇
+                </p>
+
+                <div class="signature">Con cariño eterno ✨</div>
+            </div>
+
+            <button class="reset-btn" onclick="resetHeart()">🔄 VER DE NUEVO</button>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas flotantes
+        const particlesContainer = document.getElementById('particles');
+        const emojis = ['🦇', '🌙', '⭐', '💜', '🖤'];
+        
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Abrir corazón
+        const heartWrapper = document.getElementById('heartWrapper');
+        let isOpened = false;
+
+        heartWrapper.addEventListener('click', function() {
+            if (!isOpened) {
+                this.classList.add('opened');
+                isOpened = true;
+                createExplosion();
+            }
+        });
+
+        // Explosión de emojis
+        function createExplosion() {
+            const explosionEmojis = ['🦇', '💜', '🖤', '⚡', '🌙', '✨', '💫', '⭐'];
+            
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.textContent = explosionEmojis[Math.floor(Math.random() * explosionEmojis.length)];
+                    particle.style.position = 'fixed';
+                    particle.style.left = '50%';
+                    particle.style.top = '30%';
+                    particle.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '1000';
+                    document.body.appendChild(particle);
+                    
+                    const angle = (Math.PI * 2 * i) / 40;
+                    const velocity = 150 + Math.random() * 150;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    
+                    let posX = 0, posY = 0, opacity = 1, rotation = 0;
+                    const animation = setInterval(() => {
+                        posX += vx * 0.02;
+                        posY += vy * 0.02 + 80 * 0.02;
+                        rotation += 5;
+                        opacity -= 0.018;
+                        particle.style.transform = `translate(${posX}px, ${posY}px) rotate(${rotation}deg)`;
+                        particle.style.opacity = opacity;
+                        
+                        if (opacity <= 0) {
+                            clearInterval(animation);
+                            particle.remove();
+                        }
+                    }, 20);
+                }, i * 20);
+            }
+        }
+
+        // Reset
+        function resetHeart() {
+            heartWrapper.classList.remove('opened');
+            isOpened = false;
+        }
+    </script>
+</body>
+</html>
